@@ -17,7 +17,7 @@
 ARG OPENCODE_VERSION=2.4.1
 FROM ghcr.io/anomalyco/opencode:${OPENCODE_VERSION} AS opencode
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 ARG CLAUDE_CODE_VERSION=latest
 
