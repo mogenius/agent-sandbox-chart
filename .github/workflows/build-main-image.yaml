@@ -11,6 +11,10 @@ concurrency:
 
 jobs:
   build-sandbox-default:
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
     uses: mogenius/github-actions/.github/workflows/build-multiarch.yml@2ee37a628ce744b7a38bb4316e72115c3cc0c7c7 # v1.17.3
     secrets: inherit
     with:
@@ -21,6 +25,10 @@ jobs:
       push_latest: false
 
   build-sandbox-opencode:
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
     uses: mogenius/github-actions/.github/workflows/build-multiarch.yml@2ee37a628ce744b7a38bb4316e72115c3cc0c7c7 # v1.17.3
     secrets: inherit
     with:
@@ -33,6 +41,10 @@ jobs:
   # Built on the sandbox-default image of this push.
   build-sandbox-platform-test:
     needs: [build-sandbox-default]
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
     uses: mogenius/github-actions/.github/workflows/build-multiarch.yml@2ee37a628ce744b7a38bb4316e72115c3cc0c7c7 # v1.17.3
     secrets: inherit
     with:
