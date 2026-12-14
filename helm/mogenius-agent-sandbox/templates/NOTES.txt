@@ -4,7 +4,11 @@ Controller:   {{ .Release.Namespace }}/agent-sandbox-controller
 Sandboxes in: {{ include "mogenius-agent-sandbox.sandboxNamespace" . }}
 {{- $t := .Values.sandboxes.template }}
 {{- $wp := default (dict) .Values.sandboxes.warmPool }}
+{{- if ne $t.enabled false }}
 Template "{{ default "default" $t.name }}": image {{ $t.image }}, warm pool {{ default 0 $wp.replicas }}{{ with (default .Values.sandboxes.runtimeClassName $t.runtimeClassName) }}, runtimeClass {{ . }}{{ end }}
+{{- else }}
+Default template disabled (sandboxes.template.enabled=false).
+{{- end }}
 
 Check the pool:
   kubectl -n {{ include "mogenius-agent-sandbox.sandboxNamespace" . }} get sandboxwarmpool,sandboxes,pods

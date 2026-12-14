@@ -7,6 +7,7 @@ seconds instead of waiting for a pod to start.
 {{- $root := . }}
 {{- $sb := .Values.sandboxes }}
 {{- $t := $sb.template }}
+{{- if ne $t.enabled false }}
 {{- $wp := default (dict) $sb.warmPool }}
 {{- $name := default "default" $t.name }}
 apiVersion: extensions.agents.x-k8s.io/v1beta1
@@ -27,3 +28,4 @@ spec:
   updateStrategy:
     type: {{ . }}
   {{- end }}
+{{- end }}

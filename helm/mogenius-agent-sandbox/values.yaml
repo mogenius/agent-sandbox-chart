@@ -137,6 +137,9 @@ sandboxes:
   # template now: the multi-profile model moved to standalone SandboxTemplate and
   # SandboxWarmPool objects the platform UI manages (MOG-4749 / MOG-4756).
   template:
+    # Render the default SandboxTemplate and its warm pool. Turn off when the
+    # platform UI (or another source) manages all templates.
+    enabled: true
     # Name of the SandboxTemplate (and its warm pool). The mogenius Sandbox SDK
     # claims `default` unless told otherwise; the platform UI detects it as the
     # chart-managed standard template by this name plus the Helm managed-by label.
