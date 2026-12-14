@@ -7,6 +7,7 @@ standalone objects by the platform UI (MOG-4749 / MOG-4756), not here.
 {{- $root := . }}
 {{- $sb := .Values.sandboxes }}
 {{- $t := $sb.template }}
+{{- if ne $t.enabled false }}
 {{- $np := $sb.networkPolicy }}
 {{- $name := default "default" $t.name }}
 {{- $rtc := default $sb.runtimeClassName $t.runtimeClassName }}
@@ -140,3 +141,4 @@ spec:
           requests:
             storage: {{ default "1Gi" $t.storage.size }}
   {{- end }}
+{{- end }}

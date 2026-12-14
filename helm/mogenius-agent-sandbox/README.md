@@ -76,6 +76,7 @@ Kubernetes: `>=1.25.0-0`
 | sandboxes.template.command | list | `[]` |  |
 | sandboxes.template.containerExtra | object | `{}` |  |
 | sandboxes.template.containerName | string | `"sandbox"` |  |
+| sandboxes.template.enabled | bool | `true` |  |
 | sandboxes.template.env[0].name | string | `"ANTHROPIC_API_KEY"` |  |
 | sandboxes.template.env[0].valueFrom.secretKeyRef.key | string | `"anthropic-api-key"` |  |
 | sandboxes.template.env[0].valueFrom.secretKeyRef.name | string | `"sandbox-provider-keys"` |  |
