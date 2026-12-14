@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.1](https://github.com/mogenius/agent-sandbox-chart/compare/1.4.0...1.4.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* release permissions ([3a37cb9](https://github.com/mogenius/agent-sandbox-chart/commit/3a37cb9543ae4c8421a15e12e6fae31631bf3a0d))
+
 ## [1.4.0](https://github.com/mogenius/agent-sandbox-chart/compare/1.3.1...1.4.0) (2026-12-14)
 
 
